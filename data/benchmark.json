@@ -1,0 +1,21 @@
+[
+  {"id": "redundancy", "case": "juniper", "verdict": "eligible", "proofs": [["J1", "J3", "J5"], ["J1", "J4", "J5"], ["J2", "J3", "J5"], ["J2", "J4", "J5"]], "breaks": [["J5"]]},
+  {"id": "redundant-removal", "case": "juniper", "remove": ["J1"], "changed": false, "verdict": "eligible", "proofs": [["J2", "J3", "J5"], ["J2", "J4", "J5"]], "breaks": [["J2"], ["J5"]]},
+  {"id": "critical-removal", "case": "juniper", "remove": ["J5"], "changed": true, "verdict": "unresolved", "proofs": [], "breaks": []},
+  {"id": "introduce-conflict", "case": "juniper", "flip": ["J1"], "changed": true, "verdict": "unresolved", "proofs": [], "breaks": [["J1"], ["J2"]]},
+  {"id": "introduce-failure", "case": "juniper", "flip": ["J5"], "changed": true, "verdict": "ineligible", "proofs": [["J5"]], "breaks": [["J5"]]},
+  {"id": "open-conflict", "case": "beacon", "verdict": "unresolved", "proofs": [], "breaks": [["B1"], ["B2"]]},
+  {"id": "unopposed-denial", "case": "beacon", "remove": ["B1"], "changed": true, "verdict": "ineligible", "proofs": [["B2"]], "breaks": [["B2"]]},
+  {"id": "unopposed-approval", "case": "beacon", "remove": ["B2"], "changed": true, "verdict": "eligible", "proofs": [["B1", "B3", "B4"]], "breaks": [["B1"], ["B3"], ["B4"]]},
+  {"id": "correct-contradiction", "case": "beacon", "flip": ["B2"], "changed": true, "verdict": "eligible", "proofs": [["B1", "B3", "B4"], ["B2", "B3", "B4"]], "breaks": [["B3"], ["B4"]]},
+  {"id": "blank-form", "case": "harbor", "verdict": "unresolved", "proofs": [], "breaks": []},
+  {"id": "failure-with-missing", "case": "harbor", "flip": ["H1"], "changed": true, "verdict": "ineligible", "proofs": [["H1"]], "breaks": [["H1"]]},
+  {"id": "independent-blockers", "case": "maple", "verdict": "ineligible", "proofs": [["M1"], ["M2"]], "breaks": [["M1", "M2"]]},
+  {"id": "remove-both-blockers", "case": "maple", "remove": ["M1", "M2"], "changed": true, "verdict": "unresolved", "proofs": [], "breaks": []},
+  {"id": "flip-both-blockers", "case": "maple", "flip": ["M1", "M2"], "changed": true, "verdict": "eligible", "proofs": [["M1", "M2", "M3"]], "breaks": [["M1"], ["M2"], ["M3"]]},
+  {"id": "topical-noise", "case": "lantern", "verdict": "eligible", "proofs": [["L1", "L2", "L3"]], "breaks": [["L1"], ["L2"], ["L3"]]},
+  {"id": "retrieval-starved", "case": "lantern", "top_k": 1, "verdict": "unresolved", "proofs": [], "breaks": []},
+  {"id": "no-query-matches", "case": "lantern", "query": "hydrangeas", "verdict": "unresolved", "proofs": [], "breaks": []},
+  {"id": "denial-plus-dispute", "case": "driftwood", "verdict": "ineligible", "proofs": [["D1"]], "breaks": [["D1"]]},
+  {"id": "dispute-remains", "case": "driftwood", "flip": ["D1"], "changed": true, "verdict": "unresolved", "proofs": [], "breaks": [["D2"], ["D3"]]}
+]

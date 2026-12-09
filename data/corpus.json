@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {"id": "juniper", "name": "Juniper Workshop", "note": "An application with redundant paperwork and one pivotal source."},
+    {"id": "beacon", "name": "Beacon Hall", "note": "Two active records disagree about permission to use the hall."},
+    {"id": "harbor", "name": "Harbor Shed", "note": "The papers leave one requirement unanswered."},
+    {"id": "maple", "name": "Maple Annex", "note": "Two independent blockers lead to the same verdict."},
+    {"id": "lantern", "name": "Lantern Library", "note": "A public-hours notice competes with a search-friendly draft."},
+    {"id": "driftwood", "name": "Driftwood Garage", "note": "A confirmed failure coexists with a separate disputed criterion."}
+  ],
+  "sources": [
+    {"id": "J1", "case": "juniper", "title": "Host approval · room-use agreement", "text": "The Juniper Workshop host grants approval to use Room 4 for community tool borrowing.", "criterion": "host", "supports": true, "alternate": "The Juniper Workshop host declines approval to use Room 4 for community tool borrowing."},
+    {"id": "J2", "case": "juniper", "title": "Host approval · board minutes", "text": "The Juniper Workshop board confirms that the host approved Room 4 for the tool library.", "criterion": "host", "supports": true, "alternate": "The Juniper Workshop board confirms that the host denied use of Room 4 for the tool library."},
+    {"id": "J3", "case": "juniper", "title": "Public borrowing hours · roster", "text": "Juniper Workshop offers public borrowing hours on Saturdays from 10 a.m. to noon.", "criterion": "hours", "supports": true, "alternate": "Juniper Workshop has no public borrowing hours. The Saturday slot is staff-only."},
+    {"id": "J4", "case": "juniper", "title": "Public borrowing hours · entrance sign", "text": "Public borrowing hours for Juniper Workshop are posted on the entrance every Saturday.", "criterion": "hours", "supports": true, "alternate": "The entrance sign confirms Juniper Workshop no longer offers any public borrowing hours."},
+    {"id": "J5", "case": "juniper", "title": "Named steward · accountability form", "text": "Rina Cho accepts the role of named steward for the Juniper Workshop tool library.", "criterion": "steward", "supports": true, "alternate": "Juniper Workshop confirms Rina Cho declined the named steward role and the role is vacant."},
+    {"id": "J6", "case": "juniper", "title": "Public borrowing hours · sign cost", "text": "Juniper Workshop reserved two color-printed signs for the public borrowing hours notice."},
+
+    {"id": "B1", "case": "beacon", "title": "Host approval · permission record", "text": "The Beacon Hall host records approval for tool borrowing in the side room.", "criterion": "host", "supports": true, "alternate": "The Beacon Hall host records denial of permission for tool borrowing in the side room."},
+    {"id": "B2", "case": "beacon", "title": "Host approval · denial record", "text": "The Beacon Hall host records denial of approval for tool borrowing in the side room.", "criterion": "host", "supports": false, "alternate": "The Beacon Hall host records approval for tool borrowing in the side room."},
+    {"id": "B3", "case": "beacon", "title": "Public borrowing hours · sign", "text": "Beacon Hall posts public borrowing hours every Friday, from 4 to 7 p.m.", "criterion": "hours", "supports": true, "alternate": "Beacon Hall confirms there are no scheduled public borrowing hours."},
+    {"id": "B4", "case": "beacon", "title": "Named steward · statement", "text": "Marc Ortiz accepts the role of named steward for the Beacon Hall tool library.", "criterion": "steward", "supports": true, "alternate": "The Beacon Hall project confirms there is no named steward. Marc Ortiz withdrew."},
+
+    {"id": "H1", "case": "harbor", "title": "Host approval · lease rider", "text": "The Harbor Shed host approves use of the corner room for the tool library.", "criterion": "host", "supports": true, "alternate": "The Harbor Shed host refuses approval to use the corner room for the tool library."},
+    {"id": "H2", "case": "harbor", "title": "Public borrowing hours · window sign", "text": "Harbor Shed has public borrowing hours each Wednesday evening.", "criterion": "hours", "supports": true, "alternate": "Harbor Shed confirms the Wednesday slot is staff-only and no public borrowing hours are offered."},
+    {"id": "H3", "case": "harbor", "title": "Named steward · blank intake form", "text": "The named steward form for Harbor Shed has an empty signature field. The field is awaiting transcription."},
+
+    {"id": "M1", "case": "maple", "title": "Host approval · reply from facilities", "text": "Facilities denies host approval for Maple Annex to run a tool library in Room 2.", "criterion": "host", "supports": false, "alternate": "Facilities grants host approval for Maple Annex to run a tool library in Room 2."},
+    {"id": "M2", "case": "maple", "title": "Public borrowing hours · program memo", "text": "Maple Annex is staff-only and offers no public borrowing hours.", "criterion": "hours", "supports": false, "alternate": "Maple Annex opens public borrowing hours every Thursday afternoon."},
+    {"id": "M3", "case": "maple", "title": "Named steward · assignment", "text": "Sam Mbaye accepts the named steward role for Maple Annex.", "criterion": "steward", "supports": true, "alternate": "Maple Annex records that its named steward role is vacant after Sam Mbaye withdrew."},
+
+    {"id": "L1", "case": "lantern", "title": "Host approval · occupancy letter", "text": "Lantern Library has host approval to share tools from the community room.", "criterion": "host", "supports": true, "alternate": "Lantern Library was denied host approval to share tools from the community room."},
+    {"id": "L2", "case": "lantern", "title": "Public borrowing hours · confirmed calendar", "text": "Lantern Library schedules public borrowing hours every Tuesday after school.", "criterion": "hours", "supports": true, "alternate": "Lantern Library confirms it has no public borrowing hours and no plans to open to the public."},
+    {"id": "L3", "case": "lantern", "title": "Named steward · volunteer record", "text": "Lantern Library appoints Lina Tran as its named steward for the tool collection.", "criterion": "steward", "supports": true, "alternate": "Lantern Library confirms its named steward role remains vacant. Lina Tran was never appointed."},
+    {"id": "L4", "case": "lantern", "title": "Draft checklist · host approval, public borrowing hours, named steward", "text": "Unsent draft for Lantern Library. Pages listed: host approval, public borrowing hours, named steward. The details section is blank."},
+
+    {"id": "D1", "case": "driftwood", "title": "Host approval · facilities decision", "text": "Driftwood Garage was denied host approval for a tool-lending operation.", "criterion": "host", "supports": false, "alternate": "Driftwood Garage was granted host approval for a tool-lending operation."},
+    {"id": "D2", "case": "driftwood", "title": "Public borrowing hours · notice board", "text": "The Driftwood Garage notice board announces public borrowing hours every Monday.", "criterion": "hours", "supports": true, "alternate": "The Driftwood Garage notice board confirms that there are no public borrowing hours."},
+    {"id": "D3", "case": "driftwood", "title": "Public borrowing hours · operations log", "text": "The Driftwood Garage operations log confirms that no public borrowing hours are offered.", "criterion": "hours", "supports": false, "alternate": "The Driftwood Garage operations log confirms public borrowing hours every Monday."},
+    {"id": "D4", "case": "driftwood", "title": "Named steward · role assignment", "text": "Imani Cole accepts the role of named steward for Driftwood Garage.", "criterion": "steward", "supports": true, "alternate": "Driftwood Garage confirms it has no named steward after Imani Cole left the project."},
+
+    {"id": "Z1", "case": "*", "title": "Public borrowing hours · blank policy template", "text": "Blank public borrowing hours template. Projects complete and post this card after their schedule is set."},
+    {"id": "Z2", "case": "*", "title": "Host approval · contact list", "text": "The host approval help desk can answer questions on how to file a room-use request."}
+  ]
+}
