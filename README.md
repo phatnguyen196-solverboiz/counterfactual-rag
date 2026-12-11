@@ -2,6 +2,8 @@
 
 ProofSwitch is a counterfactual audit workbench for retrieval-augmented answers. It replays a decision when you remove a source or replace its assertion with a paired alternative. It also enumerates the smallest combinations of sources that can establish or change the verdict.
 
+After a combined replay, **Restore one edit** shows the verdict if you return one edited source to its original form while all other edits stay in effect. For Maple Annex, both `M1` and `M2` must be removed to change the verdict. Restoring either after that replay makes the case ineligible again. The CLI exposes the same analysis in the `restorations` field of `audit --json`.
+
 The demo reviews six fictional applications for a community tool library. Each application needs host approval, public borrowing hours, and a named steward. All examples and the policy are included in this repository.
 
 ![ProofSwitch showing a decision, four minimal proof sets, and source intervention controls](docs/demo.png)

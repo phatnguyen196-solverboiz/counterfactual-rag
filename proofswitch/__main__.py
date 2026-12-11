@@ -38,6 +38,10 @@ def main():
                 print(report.current.answer)
                 print("Minimal proofs:", report.proofs or "none")
                 print("Smallest verdict changes by removal:", report.breaks or "none")
+                if report.restorations:
+                    print("Restore one edited source with all other edits held fixed")
+                    for restoration in report.restorations:
+                        print(f"  {restoration.source}: {report.current.verdict} -> {restoration.verdict}")
                 print("Single-source interventions on original retrieval")
                 print(f"{'Source':<8} {'BM25':>7}  {'Remove':<12} {'Replace'}")
                 for hit, impact in zip(report.hits, report.impacts):

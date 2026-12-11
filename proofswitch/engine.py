@@ -84,6 +84,13 @@ class Impact:
 
 
 @dataclass(frozen=True)
+class Restoration:
+    source: str
+    intervention: str
+    verdict: str
+
+
+@dataclass(frozen=True)
 class Audit:
     baseline: Decision
     current: Decision
@@ -93,6 +100,7 @@ class Audit:
     impacts: tuple[Impact, ...]
     proofs: tuple[tuple[str, ...], ...]
     breaks: tuple[tuple[str, ...], ...]
+    restorations: tuple[Restoration, ...] = ()
 
 
 def load_json(path: Path):
@@ -159,14 +167,16 @@ class Lab:
         hits = self.retrieve(case, query, top_k)
         original = tuple(hit.source for hit in hits)
         by_id = {source.id: source for source in original}
-        if set(removed) & set(flipped):
+        removed_ids, flipped_ids = set(removed), set(flipped)
+        if removed_ids & flipped_ids:
             raise ValueError("A source cannot be removed and flipped in the same replay")
-        unknown = (set(removed) | set(flipped)) - by_id.keys()
+        edited = removed_ids | flipped_ids
+        unknown = edited - by_id.keys()
         if unknown:
             raise ValueError("Sources outside the retrieved context: " + ", ".join(sorted(unknown)))
         modified = tuple(
-            source.flipped() if source.id in flipped else source
-            for source in original if source.id not in removed
+            source.flipped() if source.id in flipped_ids else source
+            for source in original if source.id not in removed_ids
         )
         baseline = decide(original)
         current = decide(modified)
@@ -178,8 +188,14 @@ class Lab:
                 replacement = decide((*remainder, source.flipped())).verdict
             impacts.append(Impact(source.id, decide(remainder).verdict, replacement))
         proofs, breaks = intervention_sets(modified, current.verdict)
-        return Audit(baseline, current, hits, tuple(sorted(set(removed))), tuple(sorted(set(flipped))),
-                     tuple(impacts), proofs, breaks)
+        restorations = []
+        for identifier in sorted(edited):
+            remaining = tuple(source for source in modified if source.id != identifier)
+            intervention = "removed" if identifier in removed_ids else "replaced"
+            restored = decide((*remaining, by_id[identifier]))
+            restorations.append(Restoration(identifier, intervention, restored.verdict))
+        return Audit(baseline, current, hits, tuple(sorted(removed_ids)), tuple(sorted(flipped_ids)),
+                     tuple(impacts), proofs, breaks, tuple(restorations))
 
 
 def decide(sources: tuple[Source, ...], *, rank_first: bool = False) -> Decision:

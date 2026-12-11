@@ -33,6 +33,19 @@ class ProofSwitchTests(unittest.TestCase):
         self.assertEqual(self.lab.audit("maple", removed=("M1",)).current.verdict, "ineligible")
         self.assertEqual(self.lab.audit("maple", removed=("M1", "M2")).current.verdict, "unresolved")
 
+    def test_restoration_measures_interaction_between_active_edits(self):
+        replay = self.lab.audit("maple", removed=("M2", "M1"))
+        self.assertEqual(replay.current.verdict, "unresolved")
+        self.assertEqual([(row.source, row.intervention, row.verdict) for row in replay.restorations],
+                         [("M1", "removed", "ineligible"), ("M2", "removed", "ineligible")])
+        self.assertEqual(self.lab.audit("maple").restorations, ())
+
+    def test_restoration_preserves_other_edits_and_can_leave_verdict_unchanged(self):
+        report = self.lab.audit("juniper", removed=("J3",), flipped=("J5",))
+        self.assertEqual(report.current.verdict, "ineligible")
+        self.assertEqual([(row.source, row.intervention, row.verdict) for row in report.restorations],
+                         [("J3", "removed", "ineligible"), ("J5", "replaced", "eligible")])
+
     def test_disputed_source_cannot_manufacture_a_proof_by_omission(self):
         report = self.lab.audit("driftwood")
         self.assertEqual(report.current.verdict, "ineligible")
@@ -55,6 +68,8 @@ class ProofSwitchTests(unittest.TestCase):
         flip_links = [unescape(link) for link in re.findall(r'href="([^"]+#replay)"', html)]
         self.assertTrue(any("remove=J3" in link and "flip=J5" in link and "flip=J4" in link for link in flip_links))
         self.assertIn("the role is vacant", html)
+        self.assertIn("Restore one edit", html)
+        self.assertTrue(any("remove=J3" in link and "flip=" not in link for link in flip_links))
 
     def test_annotated_regression_suite(self):
         counts = evaluate(self.lab)["metrics"]

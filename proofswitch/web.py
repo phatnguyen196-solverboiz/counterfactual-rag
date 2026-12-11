@@ -80,6 +80,17 @@ def render(lab: Lab, case, query, top_k, removed=(), flipped=()):
     document_count = f"{len(report.hits)} {'document' if len(report.hits) == 1 else 'documents'}"
     proof_sets = groups(report.proofs, "The scenario has no admissible proof of eligibility or ineligibility.")
     cut_sets = groups(report.breaks, "Removing retrieved sources cannot change this verdict.")
+    restorations = "".join(
+        f'<li><a class="source-id" href="{scenario_url(item.source, "kept")}">{escape(item.source)}</a>'
+        f' <span>Restore original → {tag(item.verdict)}</span></li>'
+        for item in report.restorations
+    )
+    restoration_panel = (
+        '<article class="panel small-panel"><div class="panel-title"><h3>Restore one edit</h3></div>'
+        '<p>Restore one source while keeping the other edits.</p>'
+        f'<ul class="groups">{restorations}</ul></article>'
+        if restorations else ""
+    )
     change = 'Verdict changed' if report.current.verdict != report.baseline.verdict else 'Same verdict'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -104,6 +115,7 @@ def render(lab: Lab, case, query, top_k, removed=(), flipped=()):
 <p>Each set can establish the scenario verdict on its own.</p>{proof_sets}</article>
 <article class="panel small-panel"><div class="panel-title"><h3>Smallest removal sets</h3><span>{len(report.breaks)}</span></div>
 <p>Remove every source in any listed set to change the scenario verdict.</p>{cut_sets}</article>
+{restoration_panel}
 </section><section class="panel documents" aria-label="Retrieved sources"><div class="panel-title document-heading">
 <h3>Retrieved sources</h3><span>{document_count}</span></div>{source_list}</section></div>
 <footer>ProofSwitch &nbsp; · &nbsp; Fictional case files and rubric &nbsp; · &nbsp; Runs locally</footer>
